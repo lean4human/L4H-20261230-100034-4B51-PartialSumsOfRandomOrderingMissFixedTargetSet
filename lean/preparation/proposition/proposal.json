@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a target set $D \\subseteq G$ of fixed cardinality $d_0 \\ge 1$ independent of $n$",
+      "id": "size",
+      "lean_fragment": "∀ d₀ : ℕ, 1 ≤ d₀ → ∃ (C K : ℝ) (n₀ : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Y_D = |\\{1 \\le t < n : S_t \\in D\\}|.$$",
+      "id": "visits",
+      "lean_fragment": "((Finset.Ico 1 n).filter fun t => levPartial x t ∈ D).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Uniformly over groups and target sets of fixed size $d_0$",
+      "id": "uniform",
+      "lean_fragment": "n₀ ≤ Fintype.card G → ∀ D : Finset G, D.card = d₀ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathbb{P}(Y_D = 0) = e^{-d_0}",
+      "id": "main",
+      "lean_fragment": "|levMissProb G D - Real.exp (-(d₀ : ℝ))| ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "O_{d_0}\\left(n^{-1} \\exp\\left(O_{d_0}(\\log n/\\log\\log n)\\right)\\right)",
+      "id": "error",
+      "lean_fragment": "Real.exp (K * Real.log (Fintype.card G : ℝ) /",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+  "reading": {
+    "en": {
+      "contribution": "The lemma gives a Poisson type law for how often the partial sums visit a fixed finite set, with an error close to the reciprocal of the order. The main theorem is its case of a single target, and the general case is strictly stronger.",
+      "credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+      "motivation": "How likely is it that the running totals of a shuffled finite abelian group never land in a given small set?",
+      "statement": "Fix an integer $d_0\\ge1$. Let $G$ be a finite abelian group of order $n$, let $D\\subseteq G$ have exactly $d_0$ elements, and for a uniformly random ordering $x_1,\\dots,x_n$ of $G$ let $Y_D$ be the number of times $t$ with $1\\le t<n$ and $x_1+\\dots+x_t\\in D$. Then there are constants $C$, $K$ and $n_0$ depending only on $d_0$ such that $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right)$$ whenever $n\\ge n_0$.",
+      "title": "Probability that the partial sums of a random ordering avoid a fixed set of group elements"
+    },
+    "zh": {
+      "contribution": "引理给出部分和访问固定有限集合次数的泊松型规律，误差接近阶的倒数。主定理是单个目标的情形，一般情形严格更强。",
+      "credit": "这一结果由 Weiming Kong 在所引预印本中给出并证明。预印本声明论证借助 AI 研究代理完成，尚未经同行评议。",
+      "motivation": "随机排列有限阿贝尔群并逐个累加，部分和始终不落入某个给定小集合的概率是多少？",
+      "statement": "固定整数 $d_0\\ge1$。设 $G$ 是 $n$ 阶有限阿贝尔群，$D\\subseteq G$ 恰有 $d_0$ 个元素；对 $G$ 的均匀随机排列 $x_1,\\dots,x_n$，令 $Y_D$ 为满足 $1\\le t<n$ 且 $x_1+\\dots+x_t\\in D$ 的时刻 $t$ 的个数。则存在只依赖于 $d_0$ 的常数 $C$、$K$ 与 $n_0$，使得当 $n\\ge n_0$ 时 $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right).$$",
+      "title": "随机排列的部分和避开给定元素集合的概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B51-PartialSumsOfRandomOrderingMissFixedTargetSet",
+  "review_scope": {
+    "boundary_cases": "The threshold may be taken at least sixteen so that the iterated logarithm is positive, and at least the target size so that target sets exist. Groups below the threshold are not constrained. The full sum at the last time is excluded from the count.",
+    "correspondence": {
+      "conclusion": "The probability that no partial sum before the last time lies in the target set differs from the exponential of minus the target size by at most a constant over the order times the exponential of a constant times the logarithm of the order over its iterated logarithm.",
+      "correspondence": "Probability is the number of bijections with no visit divided by the factorial of the order. Visits are counted over times from one up to but not including the order. The outer and inner big O constants depending on the target size become two real constants chosen after the target size and before the group. The limit as the order grows becomes a threshold chosen with those constants.",
+      "definitions": "The partial sum at time t adds the entries at positions with index below t, with positions indexed from zero. This agrees with the source sum of the first t entries.",
+      "hypotheses": "The ordering is uniform. Only times before the last are counted. Constants depend only on the target size. Logarithms are natural.",
+      "reviewer": "site-review-Hvj4w1YyUAEv7oGWTyEFyRyXswfkuw9dz30PI0ZQDCY",
+      "scope": "Only Lemma 2. The moment estimate (4) and the counting bounds in its proof are separate points.",
+      "source_statement": "Fix an integer $d_0\\ge1$. Let $G$ be a finite abelian group of order $n$, let $D\\subseteq G$ have exactly $d_0$ elements, and for a uniformly random ordering $x_1,\\dots,x_n$ of $G$ let $Y_D$ be the number of times $t$ with $1\\le t<n$ and $x_1+\\dots+x_t\\in D$. Then there are constants $C$, $K$ and $n_0$ depending only on $d_0$ such that $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right)$$ whenever $n\\ge n_0$."
+    },
+    "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums and filters, the real exponential and natural logarithm.",
+    "domains": "Finite additive commutative groups in the lowest universe, finite target sets of a fixed natural number size, real probabilities and real constants.",
+    "nonvacuity": "Every cyclic group of order at least sixteen with a one element target set is an instance.",
+    "preparer": "site-publication-6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+    "reviewer": "site-review-Hvj4w1YyUAEv7oGWTyEFyRyXswfkuw9dz30PI0ZQDCY",
+    "source_sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
+    "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 3 Quantitative inclusion-exclusion, page 3, Lemma 2 (Missing targets), equation (3)",
+    "path": "README.md",
+    "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+    "revision": "6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+    "sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d"
+  },
+  "source_digest": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
+  "sources": {
+    "README.md": {
+      "sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levPartial {G : Type} [AddCommGroup G] {n : ℕ} (x : Fin n → G) (t : ℕ) : G :=\n  ∑ i : Fin n, if i.val < t then x i else 0\n\ndef levVisits {G : Type} [AddCommGroup G] [DecidableEq G] {n : ℕ} (x : Fin n → G)\n    (D : Finset G) : ℕ :=\n  ((Finset.Ico 1 n).filter fun t => levPartial x t ∈ D).card\n\nnoncomputable def levMissProb (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G]\n    (D : Finset G) : ℝ :=\n  (((Finset.univ : Finset (Fin (Fintype.card G) ≃ G)).filter fun σ =>\n      levVisits (fun i => σ i) D = 0).card : ℝ) / (Nat.factorial (Fintype.card G) : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ d₀ : ℕ, 1 ≤ d₀ → ∃ (C K : ℝ) (n₀ : ℕ),\n    ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G],\n      n₀ ≤ Fintype.card G → ∀ D : Finset G, D.card = d₀ →\n      |levMissProb G D - Real.exp (-(d₀ : ℝ))| ≤\n        C / (Fintype.card G : ℝ) *\n          Real.exp (K * Real.log (Fintype.card G : ℝ) /\n            Real.log (Real.log (Fintype.card G : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf"
+  },
+  "target_id": "proposition"
+}

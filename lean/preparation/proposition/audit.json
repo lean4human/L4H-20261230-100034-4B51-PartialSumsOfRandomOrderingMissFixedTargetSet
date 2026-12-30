@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the filtered time interval is empty, so avoidance is certain. The bound is eventual and no singular logarithmic denominator is needed at that order.",
+      "clause": "size",
+      "conclusion": "This permits all options of fixed size and rules out allowing the size to grow within the uniform statement.",
+      "definitions": "The target set is a Finset of group elements and its cardinality is constrained to equal the fixed size parameter.",
+      "dependencies": "The two block estimates bound the binomial moments. Adjacent Bonferroni sums enclose the no-visit probability while the exponential series gives their common limit and tail error.",
+      "hypotheses": "The target-set size is positive and fixed before the group varies, and the set is a subset of the finite group with exactly that size. The order must be above the chosen cutoff.",
+      "nonvacuity": "For each chosen positive target size, cyclic groups of any larger order contain subsets of that size. The quantifiers therefore apply to arbitrary growing orders.",
+      "quantifiers": "For each positive integer size, both constants and the cutoff are selected before the group and target set.",
+      "scope_and_credit": "The general fixed-cardinality avoidance estimate is Kong's Lemma 2. It is used only with cardinality one in the expectation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the filtered time interval is empty, so avoidance is certain. The bound is eventual and no singular logarithmic denominator is needed at that order.",
+      "clause": "visits",
+      "conclusion": "Time zero and the terminal time are both absent, as required by the random variable of this lemma.",
+      "definitions": "A filtered finite half-open interval counts times whose partial sums lie in the target set.",
+      "dependencies": "The two block estimates bound the binomial moments. Adjacent Bonferroni sums enclose the no-visit probability while the exponential series gives their common limit and tail error.",
+      "hypotheses": "The target-set size is positive and fixed before the group varies, and the set is a subset of the finite group with exactly that size. The order must be above the chosen cutoff.",
+      "nonvacuity": "For each chosen positive target size, cyclic groups of any larger order contain subsets of that size. The quantifiers therefore apply to arbitrary growing orders.",
+      "quantifiers": "For each uniform ordering, each time from one up to the order minus one is tested once.",
+      "scope_and_credit": "The general fixed-cardinality avoidance estimate is Kong's Lemma 2. It is used only with cardinality one in the expectation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the filtered time interval is empty, so avoidance is certain. The bound is eventual and no singular logarithmic denominator is needed at that order.",
+      "clause": "uniform",
+      "conclusion": "The constants cannot depend on the group type or on the choice of target subset.",
+      "definitions": "The threshold is a natural number depending on the fixed size and the order is the cardinality of the group type.",
+      "dependencies": "The two block estimates bound the binomial moments. Adjacent Bonferroni sums enclose the no-visit probability while the exponential series gives their common limit and tail error.",
+      "hypotheses": "The target-set size is positive and fixed before the group varies, and the set is a subset of the finite group with exactly that size. The order must be above the chosen cutoff.",
+      "nonvacuity": "For each chosen positive target size, cyclic groups of any larger order contain subsets of that size. The quantifiers therefore apply to arbitrary growing orders.",
+      "quantifiers": "All finite abelian groups with adequate order and all their target sets of the specified size are in scope.",
+      "scope_and_credit": "The general fixed-cardinality avoidance estimate is Kong's Lemma 2. It is used only with cardinality one in the expectation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the filtered time interval is empty, so avoidance is certain. The bound is eventual and no singular logarithmic denominator is needed at that order.",
+      "clause": "main",
+      "conclusion": "The absolute difference between the event probability and its limiting value expresses the two error directions.",
+      "definitions": "A permutation is in the event exactly when its filtered count is zero. The reference value is the exponential of the negative fixed size.",
+      "dependencies": "The two block estimates bound the binomial moments. Adjacent Bonferroni sums enclose the no-visit probability while the exponential series gives their common limit and tail error.",
+      "hypotheses": "The target-set size is positive and fixed before the group varies, and the set is a subset of the finite group with exactly that size. The order must be above the chosen cutoff.",
+      "nonvacuity": "For each chosen positive target size, cyclic groups of any larger order contain subsets of that size. The quantifiers therefore apply to arbitrary growing orders.",
+      "quantifiers": "The probability uses the quotient of an event count by the cardinality of the full permutation sample.",
+      "scope_and_credit": "The general fixed-cardinality avoidance estimate is Kong's Lemma 2. It is used only with cardinality one in the expectation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the filtered time interval is empty, so avoidance is certain. The bound is eventual and no singular logarithmic denominator is needed at that order.",
+      "clause": "error",
+      "conclusion": "This is the source's reciprocal-order error up to an exponential in the logarithmic ratio, uniformly in the group and the set.",
+      "definitions": "The bound is a constant divided by the order multiplied by the exponential of the logarithmic ratio times another constant.",
+      "dependencies": "The two block estimates bound the binomial moments. Adjacent Bonferroni sums enclose the no-visit probability while the exponential series gives their common limit and tail error.",
+      "hypotheses": "The target-set size is positive and fixed before the group varies, and the set is a subset of the finite group with exactly that size. The order must be above the chosen cutoff.",
+      "nonvacuity": "For each chosen positive target size, cyclic groups of any larger order contain subsets of that size. The quantifiers therefore apply to arbitrary growing orders.",
+      "quantifiers": "The existence of the two real parameters and the order threshold is quantified under the fixed size.",
+      "scope_and_credit": "The general fixed-cardinality avoidance estimate is Kong's Lemma 2. It is used only with cardinality one in the expectation theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eedc4936b5a981ef8a62a71b572fe3d87ee7420b5dc023bbd4818099d1caa71c",
+  "repository": "lean4human/L4H-20261230-100034-4B51-PartialSumsOfRandomOrderingMissFixedTargetSet",
+  "reviewer_operation": "site-review-Hvj4w1YyUAEv7oGWTyEFyRyXswfkuw9dz30PI0ZQDCY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definition of the visit count and equation three cover the probability of no visits to any set of a fixed positive cardinality, uniformly over sets and group types, with the full eventual error. The target encodes exactly those ingredients.",
+  "source_digest": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
+  "target_id": "proposition"
+}
