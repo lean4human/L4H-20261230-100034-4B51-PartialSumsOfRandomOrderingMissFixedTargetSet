@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf",
-      "source": {
-        "revision": "6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
-        "path": "README.md",
-        "sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
-        "authors": [
-          "Weiming Kong"
-        ],
-        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, Lemma 2 (Missing targets), equation (3)",
-        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $d_0\\ge1$. Let $G$ be a finite abelian group of order $n$, let $D\\subseteq G$ have exactly $d_0$ elements, and for a uniformly random ordering $x_1,\\dots,x_n$ of $G$ let $Y_D$ be the number of times $t$ with $1\\le t<n$ and $x_1+\\dots+x_t\\in D$. Then there are constants $C$, $K$ and $n_0$ depending only on $d_0$ such that $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right)$$ whenever $n\\ge n_0$.",
@@ -35,7 +23,43 @@
           "title": "随机排列的部分和避开给定元素集合的概率",
           "value": "引理给出部分和访问固定有限集合次数的泊松型规律，误差接近阶的倒数。主定理是单个目标的情形，一般情形严格更强。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The threshold may be taken at least sixteen so that the iterated logarithm is positive, and at least the target size so that target sets exist. Groups below the threshold are not constrained. The full sum at the last time is excluded from the count.",
+        "correspondence": {
+          "conclusion": "The probability that no partial sum before the last time lies in the target set differs from the exponential of minus the target size by at most a constant over the order times the exponential of a constant times the logarithm of the order over its iterated logarithm.",
+          "correspondence": "Probability is the number of bijections with no visit divided by the factorial of the order. Visits are counted over times from one up to but not including the order. The outer and inner big O constants depending on the target size become two real constants chosen after the target size and before the group. The limit as the order grows becomes a threshold chosen with those constants.",
+          "definitions": "The partial sum at time t adds the entries at positions with index below t, with positions indexed from zero. This agrees with the source sum of the first t entries.",
+          "hypotheses": "The ordering is uniform. Only times before the last are counted. Constants depend only on the target size. Logarithms are natural.",
+          "reviewer": "site-review-Hvj4w1YyUAEv7oGWTyEFyRyXswfkuw9dz30PI0ZQDCY",
+          "scope": "Only Lemma 2. The moment estimate (4) and the counting bounds in its proof are separate points.",
+          "source_statement": "Fix an integer $d_0\\ge1$. Let $G$ be a finite abelian group of order $n$, let $D\\subseteq G$ have exactly $d_0$ elements, and for a uniformly random ordering $x_1,\\dots,x_n$ of $G$ let $Y_D$ be the number of times $t$ with $1\\le t<n$ and $x_1+\\dots+x_t\\in D$. Then there are constants $C$, $K$ and $n_0$ depending only on $d_0$ such that $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right)$$ whenever $n\\ge n_0$."
+        },
+        "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums and filters, the real exponential and natural logarithm.",
+        "domains": "Finite additive commutative groups in the lowest universe, finite target sets of a fixed natural number size, real probabilities and real constants.",
+        "evidence": {
+          "audit_sha256": "6d17a2aff15436d43f893115afe0f56bb043bd39dfe08699d41a64e7f18f3de4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eedc4936b5a981ef8a62a71b572fe3d87ee7420b5dc023bbd4818099d1caa71c"
+        },
+        "nonvacuity": "Every cyclic group of order at least sixteen with a one element target set is an instance.",
+        "preparer": "site-publication-6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+        "reviewer": "site-review-Hvj4w1YyUAEv7oGWTyEFyRyXswfkuw9dz30PI0ZQDCY",
+        "source_sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
+        "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf"
+      },
+      "source": {
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, Lemma 2 (Missing targets), equation (3)",
+        "path": "README.md",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+        "revision": "6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+        "sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d"
+      },
+      "state": "ready",
+      "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf"
     }
   }
 }
