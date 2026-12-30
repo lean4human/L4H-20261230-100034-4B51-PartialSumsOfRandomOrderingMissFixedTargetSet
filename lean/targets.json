@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-100034-4B51-PartialSumsOfRandomOrderingMissFixedTargetSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "56fa11ec1d5186135cb78d652e72bfdd6d65b6a12cfc3eb808c62f51259148bf",
+      "source": {
+        "revision": "6a5e302345ba6ade8fadd0a5d948ccf6437d98b1",
+        "path": "README.md",
+        "sha256": "48f3c943a70a7be4af25d63e1dd2780eb3b37730b7ff9722830adbe44752140d",
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 3 Quantitative inclusion-exclusion, page 3, Lemma 2 (Missing targets), equation (3)",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $d_0\\ge1$. Let $G$ be a finite abelian group of order $n$, let $D\\subseteq G$ have exactly $d_0$ elements, and for a uniformly random ordering $x_1,\\dots,x_n$ of $G$ let $Y_D$ be the number of times $t$ with $1\\le t<n$ and $x_1+\\dots+x_t\\in D$. Then there are constants $C$, $K$ and $n_0$ depending only on $d_0$ such that $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right)$$ whenever $n\\ge n_0$.",
+          "title": "Probability that the partial sums of a random ordering avoid a fixed set of group elements",
+          "value": "The lemma gives a Poisson type law for how often the partial sums visit a fixed finite set, with an error close to the reciprocal of the order. The main theorem is its case of a single target, and the general case is strictly stronger."
+        },
+        "zh": {
+          "statement": "固定整数 $d_0\\ge1$。设 $G$ 是 $n$ 阶有限阿贝尔群，$D\\subseteq G$ 恰有 $d_0$ 个元素；对 $G$ 的均匀随机排列 $x_1,\\dots,x_n$，令 $Y_D$ 为满足 $1\\le t<n$ 且 $x_1+\\dots+x_t\\in D$ 的时刻 $t$ 的个数。则存在只依赖于 $d_0$ 的常数 $C$、$K$ 与 $n_0$，使得当 $n\\ge n_0$ 时 $$\\left|\\mathbb{P}(Y_D=0)-e^{-d_0}\\right|\\le\\frac{C}{n}\\exp\\left(\\frac{K\\log n}{\\log\\log n}\\right).$$",
+          "title": "随机排列的部分和避开给定元素集合的概率",
+          "value": "引理给出部分和访问固定有限集合次数的泊松型规律，误差接近阶的倒数。主定理是单个目标的情形，一般情形严格更强。"
+        }
+      }
+    }
+  }
 }
